@@ -1,0 +1,225 @@
+<html>
+    <head>
+        <style type="text/css">
+            html {
+                font-family: Arial, Arial, Helvetica, sans-serif;
+            }
+            footer {
+                position: fixed;
+                bottom: 0;
+                width: 100%;
+            }
+            input, select {
+                width: 100%;
+            }
+            th, td {
+                text-align: right;
+            }
+            .divContainerApplication {
+                position: fixed;
+                border-style: groove;
+                background-color: lightgray;
+                padding: 1em;
+                margin: 1em;
+            }
+            .tableSwitchblock {
+                background-color: lightblue;
+                padding: 0.1em;
+                border-style: solid;
+                margin: 1em;
+            }
+        </style>
+        <script type="text/javascript">
+            document.addEventListener("DOMContentLoaded", () => {
+                
+                const inputBootFloppyDrive = document.getElementById("inputBootFloppyDrive");
+                const inputCoProInstalled = document.getElementById("inputCoProInstalled");
+                const selectBootVideoMode = document.getElementById("selectBootVideoMode");
+                const inputMemoryBankCount = document.getElementById("inputMemoryBankCount");
+                const inputFloppyDriveCount = document.getElementById("inputFloppyDriveCount");
+
+                const inputs = document.getElementsByTagName("input");
+
+                const switchesOn = document.getElementsByClassName("tdSwitchOn");
+                const switchesOff = document.getElementsByClassName("tdSwitchOff");
+               
+                function updateSwitch (switchNumber, switchState) {
+                    switchNumber--;
+                    if(switchState) {
+                        switchesOn[switchNumber].style.backgroundColor="black";
+                        switchesOff[switchNumber].style.backgroundColor ="white";
+                    } else {
+                        switchesOn[switchNumber].style.backgroundColor="white";
+                        switchesOff[switchNumber].style.backgroundColor ="black";
+                    }
+                }
+
+                // function to update all switches on switchblock
+                updateSwitchesAll = () => {
+                    // boot from floppy drive
+                    if(inputBootFloppyDrive.checked) {
+                        updateSwitch(1,false);
+                    } else {
+                        updateSwitch(1,true);
+                    }
+                    // co-processor installed
+                    if(inputCoProInstalled.checked) {
+                        updateSwitch(2,false);
+                    } else {
+                        updateSwitch(2,true);
+                    }
+                    // boot video mode
+                    switch(selectBootVideoMode.value) {
+                        case("MDA/HGC"): {
+                            updateSwitch(5,false);
+                            updateSwitch(6,false);
+                            break;
+                        }
+                        case("CGA_40"): {
+                            updateSwitch(5,false);
+                            updateSwitch(6,true);
+                            break;
+                        }
+                        case("CGA_80"): {
+                            updateSwitch(5,true);
+                            updateSwitch(6,false);
+                            break;
+                        }
+                        case("EGA/VGA"): {
+                            updateSwitch(5,true);
+                            updateSwitch(6,true);
+                            break;
+                        }
+                    }
+                    // memory bank count
+                    switch(inputMemoryBankCount.value) {
+                        case("1"): {
+                            updateSwitch(3,true);
+                            updateSwitch(4,true);
+                            break;
+                        }
+                        case("2"): {
+                            updateSwitch(3,false);
+                            updateSwitch(4,true);
+                            break;
+                        }
+                        case("3"): {
+                            updateSwitch(3,true);
+                            updateSwitch(4,false);
+                            break;
+                        }
+                        case("4"): {
+                            updateSwitch(3,false);
+                            updateSwitch(4,false);
+                            break;
+                        }
+                    }
+                    // floppy drive count
+                    switch(inputFloppyDriveCount.value) {
+                        case("0"): {
+                            updateSwitch(1,true);
+                            break;
+                        }
+                        case("1"): {
+                            updateSwitch(7,true);
+                            updateSwitch(8,true);
+                            break;
+                        }
+                        case("2"): {
+                            updateSwitch(7,false);
+                            updateSwitch(8,true);
+                            break;
+                        }
+                        case("3"): {
+                            updateSwitch(7,true);
+                            updateSwitch(8,false);
+                            break;
+                        }
+                        case("4"): {
+                            updateSwitch(7,false);
+                            updateSwitch(8,false);
+                            break;
+                        }
+                    }
+                }
+
+                updateSwitchesAll();
+
+                // adding event listeners for all config table elements
+                for (const e of inputs) {
+                    e.addEventListener("change",() => { updateSwitchesAll(); });
+                }
+                selectBootVideoMode.addEventListener("change", () => { updateSwitchesAll(); });
+
+            });
+        </script>
+    </head>
+    <body>
+        <h1>IBM 5150 PC Switchblock Configuration Utility</h1>
+        <p>This utility allows you to determine the correct SW1 Switchblock Settings correspondig to your system configuration.</p>
+        <div class="divContainerApplication">
+            <table class="tableSwitchblock">
+                <tr>
+                    <th>&nbsp;</th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                    <th>7</th>
+                    <th>8</th>
+                </tr>
+                <tr>
+                    <th>ON</th>
+                    <td class="tdSWitchOn"></td>
+                    <td class="tdSWitchOn"></td>
+                    <td class="tdSWitchOn"></td>
+                    <td class="tdSWitchOn"></td>
+                    <td class="tdSWitchOn"></td>
+                    <td class="tdSWitchOn"></td>
+                    <td class="tdSWitchOn"></td>
+                    <td class="tdSWitchOn"></td>
+                </tr>
+                <tr>
+                    <th>OFF</th>
+                    <td class="tdSwitchOff">&nbsp;</td>
+                    <td class="tdSwitchOff">&nbsp;</td>
+                    <td class="tdSwitchOff">&nbsp;</td>
+                    <td class="tdSwitchOff">&nbsp;</td>
+                    <td class="tdSwitchOff">&nbsp;</td>
+                    <td class="tdSwitchOff">&nbsp;</td>
+                    <td class="tdSwitchOff">&nbsp;</td>
+                    <td class="tdSwitchOff">&nbsp;</td>
+                </tr>
+            </table>
+            <table class="tableConfig">
+                <tr>
+                    <th>Boot from floppy drive?</th>
+                    <td><input id="inputBootFloppyDrive" type="checkbox" checked="checked"></td>
+                </tr>
+                <tr>
+                    <th>Co-Processor installed?</th>
+                    <td><input id="inputCoProInstalled" type="checkbox"></td>
+                </tr>
+                <tr>
+                    <th>Select Boot Video Mode:</th>
+                    <td><select id="selectBootVideoMode">
+                        <option>MDA/HGC</option>
+                        <option>CGA_40</option>
+                        <option>CGA_80</option>
+                        <option selected>EGA/VGA</option>
+                    </select></td>
+                </tr>
+                <tr>
+                    <th>Select RAM banks used:</th>
+                    <td><input id="inputMemoryBankCount" type="number" min="1" max="4", value="4"></td>
+                </tr>
+                <tr>
+                    <th>Select floppy drive count:</th>
+                    <td><input id="inputFloppyDriveCount" type="number" min="0" max="4" value="2"></td>
+                </tr>
+            </table>
+        </div>
+    </body>
+</html>
